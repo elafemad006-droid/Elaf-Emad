@@ -1,0 +1,55 @@
+#include <iostream>
+using namespace std;
+
+// فانكشن لإدخال درجات الحرارة
+void enterTemperatures(float temp[], int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Enter temperature for month " << i + 1 << ": ";
+        cin >> temp[i];
+    }
+}
+
+// فانكشن لعرض درجات الحرارة
+void displayTemperatures(float temp[], int size)
+{
+    cout << "\nTemperatures of London for a whole year:\n";
+
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Month " << i + 1 << " = " << temp[i] << " C" << endl;
+    }
+}
+
+// فانكشن لحساب المعدل السنوي
+float averageTemperature(float temp[], int size)
+{
+    float sum = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        sum += temp[i];
+    }
+
+    return sum / size;
+}
+
+int main()
+{
+    const int months = 12;
+
+    // مصفوفة لتخزين درجات الحرارة
+    float londonTemp[months];
+
+    // استدعاء الفانكشنات
+    enterTemperatures(londonTemp, months);
+
+    displayTemperatures(londonTemp, months);
+
+    cout << "\nAverage Temperature = "
+         << averageTemperature(londonTemp, months)
+         << " C" << endl;
+
+    return 0;
+}
